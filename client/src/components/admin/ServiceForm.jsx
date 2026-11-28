@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { request } from "../../api";
 
-const emptyForm = { title: "", description: "" };
+const emptyForm = { title: "", description: "", image: "" };
 
 export default function ServiceForm() {
   const { id } = useParams();
@@ -15,7 +15,11 @@ export default function ServiceForm() {
     request(`/services/${id}`)
       .then((data) => {
         const s = data.data || data;
-        setForm({ title: s.title || "", description: s.description || "" });
+        setForm({
+          title: s.title || "",
+          description: s.description || "",
+          image: s.image || "",
+        });
       })
       .catch((e) => setError(e.message));
   }, [id]);
@@ -48,6 +52,10 @@ export default function ServiceForm() {
       <div>
         <label>Description</label>
         <textarea name="description" value={form.description} onChange={handleChange} />
+      </div>
+      <div>
+        <label>Image (URL or filename)</label>
+        <input name="image" value={form.image} onChange={handleChange} />
       </div>
       <button type="submit">Save</button>{" "}
       <button type="button" onClick={() => navigate("/admin/services")}>Cancel</button>

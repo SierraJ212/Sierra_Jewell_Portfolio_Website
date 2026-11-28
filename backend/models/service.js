@@ -4,6 +4,7 @@ const serviceSchema = new mongoose.Schema(
   {
     title: String,
     description: String,
+    image: String,
   },
   {
     toJSON: {
