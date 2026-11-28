@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { request } from "../api";
-import { getImage } from "../images";
+import { getImage } from "../images.js";
 import Card from "./Card.jsx";
 
 function Services() {
