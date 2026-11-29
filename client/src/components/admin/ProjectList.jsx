@@ -23,20 +23,20 @@ export default function ProjectList() {
   }
 
   return (
-    <div>
+    <div className="admin-page">
       <h2>Manage Projects</h2>
-      {error && <p style={{ color: "red" }}>{error}</p>}
-      <Link to="/admin/projects/new">Add Project</Link>
+      {error && <p className="form-error">{error}</p>}
+      <Link className="add-link" to="/admin/projects/new">Add Project</Link>
       <ul>
         {projects.map((p) => (
           <li key={p.id}>
-            {p.title}{" "}
-            <Link to={`/admin/projects/${p.id}/edit`}>Edit</Link>{" "}
-            <button onClick={() => handleDelete(p.id)}>Delete</button>
+            <span className="item-title">{p.title}</span>
+            <Link to={`/admin/projects/${p.id}/edit`}>Edit</Link>
+            <button className="danger" onClick={() => handleDelete(p.id)}>Delete</button>
           </li>
         ))}
       </ul>
-      <Link to="/admin">Back to Dashboard</Link>
+      <Link className="back-link" to="/admin">Back to Dashboard</Link>
     </div>
   );
 }

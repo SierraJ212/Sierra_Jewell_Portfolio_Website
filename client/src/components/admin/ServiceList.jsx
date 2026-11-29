@@ -23,20 +23,20 @@ export default function ServiceList() {
   }
 
   return (
-    <div>
+    <div className="admin-page">
       <h2>Manage Services</h2>
-      {error && <p style={{ color: "red" }}>{error}</p>}
-      <Link to="/admin/services/new">Add Service</Link>
+      {error && <p className="form-error">{error}</p>}
+      <Link className="add-link" to="/admin/services/new">Add Service</Link>
       <ul>
         {services.map((s) => (
           <li key={s.id}>
-            {s.title}{" "}
-            <Link to={`/admin/services/${s.id}/edit`}>Edit</Link>{" "}
-            <button onClick={() => handleDelete(s.id)}>Delete</button>
+            <span className="item-title">{s.title}</span>
+            <Link to={`/admin/services/${s.id}/edit`}>Edit</Link>
+            <button className="danger" onClick={() => handleDelete(s.id)}>Delete</button>
           </li>
         ))}
       </ul>
-      <Link to="/admin">Back to Dashboard</Link>
+      <Link className="back-link" to="/admin">Back to Dashboard</Link>
     </div>
   );
 }

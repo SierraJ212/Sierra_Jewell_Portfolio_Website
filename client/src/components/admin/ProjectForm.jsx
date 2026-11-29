@@ -43,27 +43,29 @@ export default function ProjectForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h2>{id ? "Edit" : "Add"} Project</h2>
-      {error && <p style={{ color: "red" }}>{error}</p>}
-      <div>
-        <label>Title</label>
-        <input name="title" value={form.title} onChange={handleChange} required />
-      </div>
-      <div>
-        <label>Completion Date</label>
-        <input type="date" name="completion" value={form.completion} onChange={handleChange} />
-      </div>
-      <div>
-        <label>Description</label>
-        <textarea name="description" value={form.description} onChange={handleChange} />
-      </div>
-      <div>
-        <label>Image (URL or filename)</label>
-        <input name="image" value={form.image} onChange={handleChange} />
-      </div>
-      <button type="submit">Save</button>{" "}
-      <button type="button" onClick={() => navigate("/admin/projects")}>Cancel</button>
-    </form>
+    <div className="admin-page">
+      <form className="admin-form" onSubmit={handleSubmit}>
+        <h2>{id ? "Edit" : "Add"} Project</h2>
+        {error && <p className="form-error">{error}</p>}
+        <div>
+          <label>Title</label>
+          <input name="title" value={form.title} onChange={handleChange} required />
+        </div>
+        <div>
+          <label>Completion Date</label>
+          <input type="date" name="completion" value={form.completion} onChange={handleChange} />
+        </div>
+        <div>
+          <label>Description</label>
+          <textarea name="description" value={form.description} onChange={handleChange} />
+        </div>
+        <div>
+          <label>Image (URL or filename)</label>
+          <input name="image" value={form.image} onChange={handleChange} />
+        </div>
+        <button type="submit">Save</button>
+        <button type="button" onClick={() => navigate("/admin/projects")}>Cancel</button>
+      </form>
+    </div>
   );
 }

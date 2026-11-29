@@ -1,15 +1,16 @@
 import { Link } from "react-router-dom";
 
 export default function AdminDashboard() {
-    return (
-    <div>
+  return (
+    <div className="admin-page">
       <h2>Admin Dashboard</h2>
-      <ul>
-        <li><Link to="/admin/users">Users</Link></li>
-        <li><Link to="/admin/projects">Projects</Link></li>
-        <li><Link to="/admin/services">Services</Link></li>
-        <li><Link to="/admin/references">References</Link></li>
-      </ul>
+      <p>Choose what you want to manage.</p>
+      <div className="dashboard-grid">
+        <Link className="dashboard-card" to="/admin/users">Users</Link>
+        <Link className="dashboard-card" to="/admin/projects">Projects</Link>
+        <Link className="dashboard-card" to="/admin/services">Services</Link>
+        <Link className="dashboard-card" to="/admin/references">References</Link>
+      </div>
     </div>
   );
 }

@@ -46,33 +46,35 @@ export default function UserForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h2>{id ? "Edit" : "Add"} User</h2>
-      {error && <p style={{ color: "red" }}>{error}</p>}
-      <div>
-        <label>First Name</label>
-        <input name="firstname" value={form.firstname} onChange={handleChange} required />
-      </div>
-      <div>
-        <label>Last Name</label>
-        <input name="lastname" value={form.lastname} onChange={handleChange} required />
-      </div>
-      <div>
-        <label>Email</label>
-        <input type="email" name="email" value={form.email} onChange={handleChange} required />
-      </div>
-      <div>
-        <label>Password {id && "(leave blank to keep current)"}</label>
-        <input
-          type="password"
-          name="password"
-          value={form.password}
-          onChange={handleChange}
-          required={!id}
-        />
-      </div>
-      <button type="submit">Save</button>{" "}
-      <button type="button" onClick={() => navigate("/admin/users")}>Cancel</button>
-    </form>
+    <div className="admin-page">
+      <form className="admin-form" onSubmit={handleSubmit}>
+        <h2>{id ? "Edit" : "Add"} User</h2>
+        {error && <p className="form-error">{error}</p>}
+        <div>
+          <label>First Name</label>
+          <input name="firstname" value={form.firstname} onChange={handleChange} required />
+        </div>
+        <div>
+          <label>Last Name</label>
+          <input name="lastname" value={form.lastname} onChange={handleChange} required />
+        </div>
+        <div>
+          <label>Email</label>
+          <input type="email" name="email" value={form.email} onChange={handleChange} required />
+        </div>
+        <div>
+          <label>Password {id && "(leave blank to keep current)"}</label>
+          <input
+            type="password"
+            name="password"
+            value={form.password}
+            onChange={handleChange}
+            required={!id}
+          />
+        </div>
+        <button type="submit">Save</button>
+        <button type="button" onClick={() => navigate("/admin/users")}>Cancel</button>
+      </form>
+    </div>
   );
 }

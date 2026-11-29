@@ -26,6 +26,7 @@ import ReferenceList from "./components/admin/ReferenceList";
 import ReferenceForm from "./components/admin/ReferenceForm";
 import UserList from "./components/admin/UserList";
 import UserForm from "./components/admin/UserForm";
+import "./components/admin/Admin.css";
 
 const MainRouter = () => {
   return (

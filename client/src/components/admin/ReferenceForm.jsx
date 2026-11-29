@@ -43,27 +43,29 @@ export default function ReferenceForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h2>{id ? "Edit" : "Add"} Reference</h2>
-      {error && <p style={{ color: "red" }}>{error}</p>}
-      <div>
-        <label>Name</label>
-        <input name="name" value={form.name} onChange={handleChange} required />
-      </div>
-      <div>
-        <label>Position</label>
-        <input name="position" value={form.position} onChange={handleChange} />
-      </div>
-      <div>
-        <label>Company</label>
-        <input name="company" value={form.company} onChange={handleChange} />
-      </div>
-      <div>
-        <label>Testimonial</label>
-        <textarea name="testimonial" value={form.testimonial} onChange={handleChange} />
-      </div>
-      <button type="submit">Save</button>{" "}
-      <button type="button" onClick={() => navigate("/admin/references")}>Cancel</button>
-    </form>
+    <div className="admin-page">
+      <form className="admin-form" onSubmit={handleSubmit}>
+        <h2>{id ? "Edit" : "Add"} Reference</h2>
+        {error && <p className="form-error">{error}</p>}
+        <div>
+          <label>Name</label>
+          <input name="name" value={form.name} onChange={handleChange} required />
+        </div>
+        <div>
+          <label>Position</label>
+          <input name="position" value={form.position} onChange={handleChange} />
+        </div>
+        <div>
+          <label>Company</label>
+          <input name="company" value={form.company} onChange={handleChange} />
+        </div>
+        <div>
+          <label>Testimonial</label>
+          <textarea name="testimonial" value={form.testimonial} onChange={handleChange} />
+        </div>
+        <button type="submit">Save</button>
+        <button type="button" onClick={() => navigate("/admin/references")}>Cancel</button>
+      </form>
+    </div>
   );
 }

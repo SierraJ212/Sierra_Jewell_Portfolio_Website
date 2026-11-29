@@ -23,20 +23,22 @@ export default function UserList() {
   }
 
   return (
-    <div>
+    <div className="admin-page">
       <h2>Manage Users</h2>
-      {error && <p style={{ color: "red" }}>{error}</p>}
-      <Link to="/admin/users/new">Add User</Link>
+      {error && <p className="form-error">{error}</p>}
+      <Link className="add-link" to="/admin/users/new">Add User</Link>
       <ul>
         {users.map((u) => (
           <li key={u.id}>
-            {u.firstname} {u.lastname} ({u.email}){" "}
-            <Link to={`/admin/users/${u.id}/edit`}>Edit</Link>{" "}
-            <button onClick={() => handleDelete(u.id)}>Delete</button>
+            <span className="item-title">
+              {u.firstname} {u.lastname} ({u.email})
+            </span>
+            <Link to={`/admin/users/${u.id}/edit`}>Edit</Link>
+            <button className="danger" onClick={() => handleDelete(u.id)}>Delete</button>
           </li>
         ))}
       </ul>
-      <Link to="/admin">Back to Dashboard</Link>
+      <Link className="back-link" to="/admin">Back to Dashboard</Link>
     </div>
   );
 }

@@ -1,0 +1,166 @@
+:root {
+  --admin-bg: #fff4e6;
+  --admin-green: #4f423a;
+  --admin-dark: #4f423a;
+  --admin-accent: #d9604f;
+}
+
+.admin-page {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.admin-page h2 {
+  color: var(--admin-dark);
+  margin-bottom: 1rem;
+}
+
+.admin-page a {
+  color: var(--admin-green);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.admin-page a:hover {
+  color: var(--admin-accent);
+}
+
+.admin-page .add-link {
+  display: inline-block;
+  background: var(--admin-accent);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.admin-page .add-link:hover {
+  background: #7A9057;
+  color: white;
+}
+
+.admin-page ul {
+  list-style: none;
+  padding: 0;
+}
+
+.admin-page li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgb(247, 231, 168);
+  border: 2px solid #4f423a;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.admin-page li .item-title {
+  flex: 1;
+  color: var(--admin-dark);
+}
+
+.admin-page button {
+  background: #d9604f;
+  color: rgb(255, 255, 255);
+  border: 2px solid #4f423a;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-family: 'Josefin Sans', Arial, serif;
+}
+
+.admin-page button:hover {
+  background: var(--admin-dark);
+}
+
+.admin-page button.danger {
+  background: var(--admin-accent);
+}
+
+.admin-page button.danger:hover {
+  background: #b04336;
+}
+
+/* forms */
+.admin-form {
+  background: #f7e7a8;
+  border: 2px solid #4f423a;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.admin-form div {
+  margin-bottom: 1rem;
+}
+
+.admin-form label {
+  display: block;
+  color: var(--admin-dark);
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+
+.admin-form input,
+.admin-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.6rem;
+  border: 2px solid #4f423a;
+  border-radius: 20px;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 1rem;
+  background: var(--admin-bg);
+  color: #4f423a;
+}
+
+.admin-form textarea {
+  min-height: 100px;
+}
+
+.admin-form input:focus,
+.admin-form textarea:focus {
+  outline: 2px solid var(--admin-accent);
+}
+
+.admin-form button + button {
+  margin-left: 0.5rem;
+  background: #7A9057;
+}
+
+/* dashboard */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.dashboard-card {
+  background:#f7e7a8;
+  border: 2px solid #4f423a;
+  border-radius: 12px;
+  padding: 2rem 1rem;
+  text-align: center;
+  font-size: 1.2rem;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+.admin-page a.dashboard-card,
+.admin-page a.add-link {
+  border: 2px solid #4f423a;
+  border-radius: 10px;
+}
+
+.admin-page button.danger {
+  border: 2px solid #4f423a;
+  border-radius: 10px;
+  font-family: "Josefin Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: bold;
+}

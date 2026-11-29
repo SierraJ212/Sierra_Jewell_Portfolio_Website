@@ -23,20 +23,22 @@ export default function ReferenceList() {
   }
 
   return (
-    <div>
+    <div className="admin-page">
       <h2>Manage References</h2>
-      {error && <p style={{ color: "red" }}>{error}</p>}
-      <Link to="/admin/references/new">Add Reference</Link>
+      {error && <p className="form-error">{error}</p>}
+      <Link className="add-link" to="/admin/references/new">Add Reference</Link>
       <ul>
         {references.map((r) => (
           <li key={r.id}>
-            {r.name}{r.company ? ` (${r.company})` : ""}{" "}
-            <Link to={`/admin/references/${r.id}/edit`}>Edit</Link>{" "}
-            <button onClick={() => handleDelete(r.id)}>Delete</button>
+            <span className="item-title">
+              {r.name}{r.company ? ` (${r.company})` : ""}
+            </span>
+            <Link to={`/admin/references/${r.id}/edit`}>Edit</Link>
+            <button className="danger" onClick={() => handleDelete(r.id)}>Delete</button>
           </li>
         ))}
       </ul>
-      <Link to="/admin">Back to Dashboard</Link>
+      <Link className="back-link" to="/admin">Back to Dashboard</Link>
     </div>
   );
 }
