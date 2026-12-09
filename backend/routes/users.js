@@ -1,5 +1,4 @@
 
-// routes/users.js
 import express from 'express';
 import {
   getAllUsers,
@@ -10,13 +9,18 @@ import {
   signIn,
 } from '../controllers/userController.js';
 
+import { requireAuth } from '../middleware/auth.js';
+
 const router = express.Router();
 
+// Public routes
 router.get('/', getAllUsers);
 router.get('/:id', getUserById);
 router.post('/', addUser);
 router.post('/signin', signIn);
-router.put('/:id', updateUser);
-router.delete('/:id', deleteUser);
+
+// Protected routes
+router.put('/:id', requireAuth, updateUser);
+router.delete('/:id', requireAuth, deleteUser);
 
 export default router;

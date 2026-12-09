@@ -1,4 +1,4 @@
-// routes/references.js
+
 import express from 'express';
 import {
   getAllReferences,
@@ -8,12 +8,17 @@ import {
   deleteReference,
 } from '../controllers/referenceController.js';
 
+import { requireAuth } from '../middleware/auth.js';
+
 const router = express.Router();
 
+// Public routes
 router.get('/', getAllReferences);
 router.get('/:id', getReferenceById);
-router.post('/', addReference);
-router.put('/:id', updateReference);
-router.delete('/:id', deleteReference);
+
+// Protected routes
+router.post('/', requireAuth, addReference);
+router.put('/:id', requireAuth, updateReference);
+router.delete('/:id', requireAuth, deleteReference);
 
 export default router;

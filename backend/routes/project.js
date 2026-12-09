@@ -1,4 +1,4 @@
-// routes/projects.js
+
 import express from 'express';
 import {
   getAllProjects,
@@ -8,12 +8,17 @@ import {
   deleteProject,
 } from '../controllers/projectController.js';
 
+import { requireAuth } from '../middleware/auth.js';
+
 const router = express.Router();
 
+// Public routes
 router.get('/', getAllProjects);
 router.get('/:id', getProjectById);
-router.post('/', addProject);
-router.put('/:id', updateProject);
-router.delete('/:id', deleteProject);
+
+// Protected routes
+router.post('/', requireAuth, addProject);
+router.put('/:id', requireAuth, updateProject);
+router.delete('/:id', requireAuth, deleteProject);
 
 export default router;

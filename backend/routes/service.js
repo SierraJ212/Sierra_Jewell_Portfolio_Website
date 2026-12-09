@@ -1,4 +1,4 @@
-// routes/services.js
+
 import express from 'express';
 import {
   getAllServices,
@@ -8,12 +8,17 @@ import {
   deleteService,
 } from '../controllers/serviceController.js';
 
+import { requireAuth } from '../middleware/auth.js';
+
 const router = express.Router();
 
+// Public routes
 router.get('/', getAllServices);
 router.get('/:id', getServiceById);
-router.post('/', addService);
-router.put('/:id', updateService);
-router.delete('/:id', deleteService);
+
+// Protected routes
+router.post('/', requireAuth, addService);
+router.put('/:id', requireAuth, updateService);
+router.delete('/:id', requireAuth, deleteService);
 
 export default router;
