@@ -1,13 +1,55 @@
 
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 import { request } from "../api.js";
 
 const AuthContext = createContext(null);
 
+// Get the expiration time from a JWT
+function getExpiration(token) {
+  try {
+    const payload = token.split(".")[1];
+    const decoded = JSON.parse(
+      atob(payload.replace(/-/g, "+").replace(/_/g, "/"))
+    );
+
+    return decoded.exp * 1000;
+  } catch {
+    return 0;
+  }
+}
+
+// Check whether a token has expired
+function isTokenValid(token) {
+  return Boolean(token) && getExpiration(token) > Date.now();
+}
+
 export function AuthProvider({ children }) {
-  const [token, setToken] = useState(() =>
-    localStorage.getItem("token")
-  );
+  const [token, setToken] = useState(() => {
+    const storedToken = localStorage.getItem("token");
+
+    if (isTokenValid(storedToken)) {
+      return storedToken;
+    }
+
+    localStorage.removeItem("token");
+    return null;
+  });
+
+  // Automatically sign out when the token expires
+  useEffect(() => {
+    if (!token) return;
+
+    const remainingTime = getExpiration(token) - Date.now();
+
+    if (remainingTime <= 0) {
+      signOut();
+      return;
+    }
+
+    const timer = setTimeout(signOut, remainingTime);
+
+    return () => clearTimeout(timer);
+  }, [token]);
 
   // Sign in
   async function signIn(email, password) {
@@ -16,8 +58,8 @@ export function AuthProvider({ children }) {
       body: JSON.stringify({ email, password }),
     });
 
-    if (!result?.token) {
-      throw new Error("No authentication token received.");
+    if (!result?.token || !isTokenValid(result.token)) {
+      throw new Error("No valid authentication token received.");
     }
 
     localStorage.setItem("token", result.token);
@@ -44,7 +86,7 @@ export function AuthProvider({ children }) {
     <AuthContext.Provider
       value={{
         token,
-        isAuthenticated: Boolean(token),
+        isAuthenticated: isTokenValid(token),
         signIn,
         signUp,
         signOut,
