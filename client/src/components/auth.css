@@ -1,0 +1,150 @@
+
+/* Authentication container */
+.auth-container {
+    display: block;
+    width: 90%;
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 35px;
+    box-sizing: border-box;
+    background-color: #FFF5E7;
+    border: 2px solid #7A9057;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    font-family: 'Josefin Sans', Arial, sans-serif;
+}
+
+/* Heading */
+.auth-container h1 {
+    color: #7A9057;
+    font-size: 36px;
+    text-align: center;
+    margin: 0 0 25px;
+}
+
+/* Form layout */
+.auth-container form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    gap: 18px;
+}
+
+/* Field container */
+.auth-container form .mb-3 {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+}
+
+/* Labels */
+.auth-container form label {
+    display: block;
+    width: 100%;
+    margin: 0 0 8px;
+    text-align: left;
+    font-size: 18px;
+    font-weight: 600;
+    color: #7A9057;
+}
+
+/* Input fields */
+.auth-container form input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 12px;
+    box-sizing: border-box;
+    background-color: #FFFFFF;
+    border: 1px solid #7A9057;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+/* Input focus */
+.auth-container form input:focus {
+    outline: none;
+    border-color: #7A9057;
+    box-shadow: 0 0 0 3px rgba(122, 144, 87, 0.15);
+}
+
+/* Password instructions */
+.auth-container form small {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    font-size: 14px;
+    text-align: left;
+    color: #7A9057;
+}
+
+/* Submit button */
+.auth-container form button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 5px 0 0;
+    background-color: #7A9057;
+    border: 1px solid #7A9057;
+    border-radius: 8px;
+    color: white;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.auth-container form button:hover {
+    background-color: #D76050;
+    border-color: #D76050;
+}
+
+.auth-container form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Links */
+.auth-container a {
+    color: #D76050;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-container a:hover {
+    text-decoration: underline;
+}
+
+/* Bottom text */
+.auth-container p {
+    text-align: center;
+    font-size: 16px;
+    margin: 20px 0 0;
+}
+
+/* Error messages */
+.auth-container .alert-danger {
+    color: #B33A30;
+    background-color: #FDE8E5;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 500px) {
+    .auth-container {
+        margin: 25px auto;
+        padding: 20px;
+    }
+}

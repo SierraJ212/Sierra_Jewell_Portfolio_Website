@@ -1,4 +1,5 @@
 
+import "./Auth.css";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
@@ -28,7 +29,7 @@ export default function SignIn() {
   }
 
   return (
-    <div className="container py-5" style={{ maxWidth: "500px" }}>
+    <div className="auth-container">
       <h1 className="mb-4">Sign In</h1>
 
       {error && (
