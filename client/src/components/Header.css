@@ -42,3 +42,25 @@ h2 {
 .highlight-word {
     color:#384c17;
 }
+
+/* Authentication navigation */
+
+.signout-button {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: 'Josefin Sans', Arial, serif;
+    font-size: inherit;
+    font-weight: 500;
+    color: #7A9057;
+    cursor: pointer;
+}
+
+.signout-button:hover {
+    color: #D76050;
+}
+
+nav ul {
+    flex-wrap: wrap;
+    align-items: center;
+}
