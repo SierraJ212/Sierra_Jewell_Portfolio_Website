@@ -27,32 +27,55 @@ import ReferenceForm from "./components/admin/ReferenceForm";
 import UserList from "./components/admin/UserList";
 import UserForm from "./components/admin/UserForm";
 import "./components/admin/Admin.css";
+import SignUp from "./components/SignUp.jsx";
+import SignIn from "./components/SignIn.jsx";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
 
 const MainRouter = () => {
   return (
     <div>
       <Header />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/references" element={<References />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/admin" element={<AdminDashboard />} />
-        <Route path="/admin/projects" element={<ProjectList />} />
-        <Route path="/admin/projects/new" element={<ProjectForm />} />
-        <Route path="/admin/projects/:id/edit" element={<ProjectForm />} />
-        <Route path="/admin/services" element={<ServiceList />} />
-        <Route path="/admin/services/new" element={<ServiceForm />} />
-        <Route path="/admin/services/:id/edit" element={<ServiceForm />} />
-        <Route path="/admin/references" element={<ReferenceList />} />
-        <Route path="/admin/references/new" element={<ReferenceForm />} />
-        <Route path="/admin/references/:id/edit" element={<ReferenceForm />} />
-        <Route path="/admin/users" element={<UserList />} />
-        <Route path="/admin/users/new" element={<UserForm />} />
-        <Route path="/admin/users/:id/edit" element={<UserForm />} />
-      </Routes>
+        <Routes>
+          {/* Public routes */}
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/references" element={<References />} />
+          <Route path="/contact" element={<Contact />} />
+
+          {/* Authentication routes */}
+          <Route path="/signup" element={<SignUp />} />
+          <Route path="/signin" element={<SignIn />} />
+
+          {/* Protected admin routes */}
+          <Route element={<ProtectedRoute />}>
+
+            <Route path="/admin" element={<AdminDashboard />} />
+
+            {/* Projects */}
+            <Route path="/admin/projects" element={<ProjectList />} />
+            <Route path="/admin/projects/new" element={<ProjectForm />} />
+            <Route path="/admin/projects/:id/edit" element={<ProjectForm />} />
+
+            {/* Services */}
+            <Route path="/admin/services" element={<ServiceList />} />
+            <Route path="/admin/services/new" element={<ServiceForm />} />
+            <Route path="/admin/services/:id/edit" element={<ServiceForm />} />
+
+            {/* References */}
+            <Route path="/admin/references" element={<ReferenceList />} />
+            <Route path="/admin/references/new" element={<ReferenceForm />} />
+            <Route path="/admin/references/:id/edit" element={<ReferenceForm />} />
+
+            {/* Users */}
+            <Route path="/admin/users" element={<UserList />} />
+            <Route path="/admin/users/new" element={<UserForm />} />
+            <Route path="/admin/users/:id/edit" element={<UserForm />} />
+
+          </Route>
+        </Routes>
+
     </div>
   );
 };
