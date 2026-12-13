@@ -148,3 +148,15 @@
         padding: 20px;
     }
 }
+.auth-container .form-control {
+    background-color: #FFFFFF;
+    color: #333333;
+    caret-color: #333333;
+    border: 1px solid #7A9057;
+    border-radius: 8px;
+    padding: 12px;
+    font-family: inherit;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+}
