@@ -1,0 +1,20 @@
+/* Reserve space while project data loads */
+.projects-list {
+    min-height: 500px;
+}
+
+/* Project loading placeholder */
+.projects-placeholder {
+    min-height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #7A9057;
+}
+
+/* Reserve image space to reduce layout shifts */
+.projects-page .cardImg {
+    display: block;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+}
